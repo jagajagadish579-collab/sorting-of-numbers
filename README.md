@@ -24,16 +24,15 @@ To write and execute an Assembly Language Program for sorting data in Ascending 
 
 ```asm
 ORG 0000H
-MOV R4,#04H        ; Number of passes (N-1)
-OUTER: MOV R3,#04H ; Inner loop counter
-MOV R0,#50H        ; Array starting address
+MOV R4,#04H        
+OUTER: MOV R3,#04H 
+MOV R0,#50H       
 INNER: MOV A,@R0
 MOV B,A
 INC R0
 CLR C
-SUBB A,@R0         ; Compare adjacent elements
-JC NO_SWAP         ; If A < @R0 (Carry), no swap
-; Exchange elements
+SUBB A,@R0         
+JC NO_SWAP          
 MOV A,@R0
 XCH A,B
 MOV @R0,A
@@ -72,7 +71,7 @@ END
 
 ```asm
 ORG 0000H
-MOV R1,30H     ; Outer loop count = N
+MOV R1,30H    
 DEC R1
 
 LOOP1: MOV R0,#40H
@@ -91,7 +90,7 @@ NEXT:  JNC DOWN
        INC R0
 
 DOWN:  DJNZ R6,LOOP
-       DJNZ R1,LOOP1   ; Outer loop ends correctly
+       DJNZ R1,LOOP1   
 
 END
 
